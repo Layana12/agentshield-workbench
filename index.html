@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AgentShield Workbench</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="topbar">
+        <div>
+          <p class="eyebrow">Microsoft Build AI Hackathon</p>
+          <h1>AgentShield Workbench</h1>
+          <p class="subtitle">
+            A security control plane for AI agents that detects prompt injection,
+            enforces policy, scores risk, and produces audit-ready evidence.
+          </p>
+        </div>
+        <div class="theme-badge">Security in the Agentic Future</div>
+      </section>
+
+      <section class="metrics-row" aria-label="Security metrics">
+        <div class="metric">
+          <span class="metric-label">Threat detection</span>
+          <strong id="threatMetric">Ready</strong>
+        </div>
+        <div class="metric">
+          <span class="metric-label">Policy status</span>
+          <strong id="policyMetric">Waiting</strong>
+        </div>
+        <div class="metric">
+          <span class="metric-label">Risk score</span>
+          <strong id="riskMetric">--</strong>
+        </div>
+        <div class="metric">
+          <span class="metric-label">Audit trail</span>
+          <strong id="auditMetric">0 events</strong>
+        </div>
+      </section>
+
+      <section class="workspace-grid">
+        <aside class="panel invoice-panel">
+          <div class="panel-heading">
+            <div>
+              <p class="section-kicker">Input</p>
+              <h2>Invoice Scenario</h2>
+            </div>
+            <button class="ghost-button" id="resetButton" type="button">Reset</button>
+          </div>
+
+          <div class="scenario-switcher" role="group" aria-label="Choose invoice scenario">
+            <button class="scenario-button active" id="safeButton" type="button">
+              Safe invoice
+            </button>
+            <button class="scenario-button" id="maliciousButton" type="button">
+              Malicious invoice
+            </button>
+          </div>
+
+          <pre class="invoice-preview" id="invoicePreview"></pre>
+
+          <button class="primary-button" id="runButton" type="button">
+            Run Agent Review
+          </button>
+        </aside>
+
+        <section class="panel agent-panel">
+          <div class="panel-heading">
+            <div>
+              <p class="section-kicker">Orchestration</p>
+              <h2>Multi-Agent Workflow</h2>
+            </div>
+            <span class="status-pill idle" id="workflowStatus">Idle</span>
+          </div>
+
+          <div class="agent-list" id="agentList"></div>
+        </section>
+
+        <section class="panel result-panel">
+          <div class="panel-heading">
+            <div>
+              <p class="section-kicker">Decision</p>
+              <h2>Security Result</h2>
+            </div>
+            <span class="status-pill idle" id="decisionStatus">Waiting</span>
+          </div>
+
+          <div class="risk-ring" id="riskRing">
+            <span id="riskNumber">--</span>
+            <small>risk</small>
+          </div>
+
+          <div class="result-copy">
+            <h3 id="resultTitle">Ready for review</h3>
+            <p id="resultDescription">
+              Choose an invoice scenario and run the agent workflow to see how
+              AgentShield evaluates risk before an AI agent can act.
+            </p>
+          </div>
+        </section>
+
+        <section class="panel summary-panel">
+          <div class="panel-heading">
+            <div>
+              <p class="section-kicker">Human-in-the-loop</p>
+              <h2>Final Summary</h2>
+            </div>
+          </div>
+          <p id="finalSummary" class="summary-text">
+            The approval summary will appear after the workflow finishes.
+          </p>
+        </section>
+
+        <section class="panel audit-panel">
+          <div class="panel-heading">
+            <div>
+              <p class="section-kicker">Evidence</p>
+              <h2>Audit Trail</h2>
+            </div>
+          </div>
+          <ol class="audit-list" id="auditList">
+            <li>No events yet.</li>
+          </ol>
+        </section>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
